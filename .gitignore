@@ -21,6 +21,7 @@ coverage/
 .env.*
 !.env.example
 /.codex/
+/.octo/
 
 # Agent skills and configuration stay local.
 /.agents/
