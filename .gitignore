@@ -7,6 +7,10 @@ Thumbs.db
 *.swp
 *.swo
 
+# Local history inside scaffolds
+preview/.history/
+preview-components/.history/
+
 # Dependencies, caches and temporary build output
 node_modules/
 __pycache__/
