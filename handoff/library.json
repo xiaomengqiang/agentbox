@@ -1,0 +1,14 @@
+{
+  "id": "library",
+  "title": "资料库",
+  "scaffold": "business",
+  "page": "library/index.jsx",
+  "query": {
+    "libraryLayout": "tabs"
+  },
+  "page_assets": "assets/icons/business",
+  "icon_namespace": "library",
+  "production_page_target": null,
+  "notes": "提供 tabs/sidebar 两种布局及引用到对话联动。data.js 是演示数据，真实上传、鉴权、知识库和同步仍需业务接入。上传选择与后台任务分离，支持顶层文件夹/文件计数、逐文件进度、失败重试和取消；仅文件夹提供展开详情，单个文件使用彩色图标，子文件使用 24px / 1px 线性图标。标题栏始终同时提供展开/收起 caret 与关闭 ×，关闭不终止上传；全部成功 5 秒关闭，结果提示 5 秒消失。删除文件夹二次确认后将其直接子项移至上层，保留嵌套内容。上传为前端演示，成功文件只加入本次页面状态，不发送到服务器。交付构建使用 finalize_preview.cjs。 点击上传时检查同名冲突，使用共享 PopWindow 选择替换或保留两份；默认保留两份并自动编号，同名文件夹合并，替换仅在对应文件上传成功后应用。 同名冲突使用“发现同名文件”PopWindow，默认逐个确认，可用20px容器的Checkbox将选择应用到剩余文件；使用独立Radio组件，选项标题16px、解释文字14px，主按钮“确认”，底部遵循60px操作区规范。演示入口额外选取当前目录最多两个已有文件以展示同名冲突。",
+  "expected_text": "资料库"
+}

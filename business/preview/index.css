@@ -1,0 +1,16 @@
+
+.preview-stage { --preview-scale: 1; --preview-dialog-max-width: calc(100vw - 32px); --preview-dialog-max-height: calc(100vh - 32px); position: fixed; inset: 0; overflow: hidden; background: var(--surface-container-low); }
+
+/* Native modal dialogs enter the top layer and lose the canvas transform.
+   Reapply it once here; ordinary overlay dialogs already inherit the canvas. */
+.preview-stage dialog:modal {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%) scale(var(--preview-scale, 1));
+  transform-origin: center;
+  max-width: var(--preview-dialog-max-width, calc(100vw - 32px));
+  max-height: var(--preview-dialog-max-height, calc(100vh - 32px));
+  overflow: auto;
+}

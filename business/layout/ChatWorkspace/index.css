@@ -1,0 +1,303 @@
+.cw-page {
+  display: flex;
+  height: 1080px;
+  width: 1920px;
+  background: var(--color-background-primary);
+}
+
+/* ---- 左侧 AI 工具菜单 ---- */
+.cw-sidebar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 316px;
+  box-sizing: border-box;
+  padding: 0 8px 12px;
+  background: var(--surface-container-low);
+  overflow-y: auto;
+}
+
+.cw-sidebar .mi-row:hover::before {
+  background: color-mix(in srgb, var(--primary-05) 40%, transparent);
+}
+
+.cw-sidebar .mi-row-selected::before,
+.cw-sidebar .mi-row-selected:hover::before {
+  background: var(--primary-05);
+}
+
+/* 16px icons in 24px buttons: 4px button gap gives 12px between icons. */
+.cw-sidebar .mi-trailing-hover {
+  gap: 4px;
+  margin-inline: -4px;
+}
+
+.cw-sidebar .mi-trailing-hover .mi-trailing-action {
+  margin: 0;
+}
+
+/* The row already contributes its inline gap; add only the remainder. */
+.cw-sidebar .mi-status-dot {
+  margin-left: calc(12px - var(--spacing-inline));
+}
+
+.cw-sidebar .mi-row:hover .mi-status-dot {
+  display: none;
+}
+
+/* Child labels align with the folder label; keep selection backgrounds full width. */
+.cw-sidebar .mi-children {
+  padding-left: 0;
+}
+
+.cw-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  flex: 0 0 56px;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.cw-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-container);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.cw-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cw-brand-name {
+  font: var(--font-subtitle-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cw-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-placeholder);
+  cursor: pointer;
+}
+
+
+.cw-collapse svg {
+  width: 28px;
+  height: 28px;
+}
+
+.cw-brand-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cw-mode {
+  margin: 0 0 8px;
+}
+
+.cw-menu {
+  margin: 0 0 20px;
+}
+
+.cw-section {
+  margin-bottom: 20px;
+}
+
+.cw-section-title {
+  font: var(--font-caption-lg);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-placeholder);
+  padding: 0 10px;
+  margin: 0 0 6px;
+}
+
+.cw-conversations {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cw-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.cw-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cw-avatar {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.cw-user-name {
+  font: var(--font-body-md);
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cw-settings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-placeholder);
+  cursor: pointer;
+}
+
+
+/* ---- 右侧工作区:欢迎区 + 输入框居中 ---- */
+.cw-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 48px 40px;
+  background-color: #fafafc;
+}
+
+/* 暗色模式回退到语义背景色 */
+.dark .cw-main {
+  background-color: var(--color-background-primary);
+}
+
+/* 会话页恢复纯白背景(仅首页态使用 #fafafc) */
+.cw-main--session {
+  background-color: var(--surface-container-lowest);
+}
+
+/* 会话模式：占满整列，内部由 ChatSession 自行布局 */
+.cw-main--session {
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+.cw-hero {
+  display: flex;
+  width: 100%;
+  max-width: 820px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+/* 标题完整显示；小鸟占独立布局空间，不覆盖标题或输入框。 */
+.cw-hero-slogan {
+  display: block;
+  width: 421px;
+  max-width: calc(100% - 203px);
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+.cw-hero-mascot { position: relative; overflow: hidden; pointer-events: none; flex-shrink: 0; }
+.cw-hero-mascot--office { width: 161.5px; height: 238.9px; }
+.cw-hero-mascot--code { width: 179px; height: 162px; }
+.cw-hero-mascot video { position: absolute; display: block; height: auto; max-width: none; }
+.cw-hero-mascot--office video { width: 203.2px; left: -27.8px; top: -20.2px; }
+.cw-hero-mascot--code video { width: 191px; left: -9.7px; top: -6.5px; }
+
+.cw-composer {
+  width: 100%;
+  max-width: 820px;
+}
+
+/* 底部快捷能力胶囊 */
+.cw-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cw-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-container-lowest);
+  color: var(--text-secondary);
+  font: var(--font-caption-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+
+.cw-code-title { margin: 0; color: var(--on-surface); font: var(--font-title-lg); font-weight: var(--font-weight-medium); }
+.cw-code-subtitle { margin: 0; color: var(--text-secondary); font: var(--font-body-md); }
+.cw-brand-actions { color: var(--text-secondary); }
+.cw-collapse { color: var(--text-secondary); }
+
+/* 资料库独立页面 */
+.cw-main--library { padding: 0; align-items: stretch; justify-content: flex-start; gap: 0; overflow-y: auto; }
+
+.cw-main { box-sizing: border-box; }
+.cw-composer { min-width: 0; }
+
+/* 尾部图标固定 16px，实色避免随悬浮底色发生叠色。 */
+.cw-sidebar .mi-trailing-action { color: #666666; }
+.cw-sidebar .mi-trailing-action:hover { color: #1a1a1a; }
+.cw-sidebar .mi-trailing-action > svg,
+.cw-sidebar .mi-trailing-action > .mi-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: 1;
+}
+.dark .cw-sidebar .mi-trailing-action { color: #b3b3b3; }
+.dark .cw-sidebar .mi-trailing-action:hover { color: #e6e6e6; }

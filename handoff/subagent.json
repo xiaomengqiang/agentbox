@@ -1,0 +1,13 @@
+{
+  "id": "subagent",
+  "title": "子 Agent 交互交付",
+  "scaffold": "business",
+  "page": "chat/ChatSession/index.jsx",
+  "query": {
+    "frame": "single-completed"
+  },
+  "production_page_target": null,
+  "scope": "standalone-preview-and-subagent-source-excerpts",
+  "expected_text": "2个子agent",
+  "notes": "用户指定精简交付：完整页面为内嵌资源的独立 HTML，仅附子 Agent 相关源码摘录、共享菜单和原素材。不生成生产路径映射或复制完整工程。"
+}

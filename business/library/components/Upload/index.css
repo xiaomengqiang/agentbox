@@ -1,0 +1,95 @@
+.ab-upload{width:600px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--surface-container-high);border-radius:20px;background:var(--surface-container-lowest);color:var(--on-surface);box-shadow:0 24px 80px #0003;font:var(--font-body-md)}
+.ab-upload[open]{display:flex;flex-direction:column;overflow:hidden}.ab-upload::backdrop{background:var(--scrim)}
+.ab-upload *{box-sizing:border-box}.ab-upload button{cursor:pointer;font:inherit}.ab-upload button:focus-visible{outline:2px solid var(--on-surface);outline-offset:3px}
+.ab-upload>header{display:flex;justify-content:space-between;align-items:flex-start;padding:28px 28px 24px;flex-shrink:0}.ab-upload h2{font-size:20px;line-height:28px;margin:0;font-weight:600}.ab-upload header p{margin:8px 0 0;color:var(--text-secondary);font-size:13px}.ab-upload header>.pop-window__close{align-self:flex-start;margin-top:-6px;flex-shrink:0}
+.ab-upload-body{padding:0 28px 24px;min-height:0;overflow-y:auto}.ab-upload-drop{display:flex;align-items:center;flex-direction:column;width:100%;padding:36px 16px 28px;border:1px dashed var(--text-placeholder);border-radius:12px;background:var(--surface-container-low);gap:8px}.ab-upload-drop:hover,.ab-upload-drop.is-dragging{background:var(--surface-container);border-color:var(--on-surface)}.ab-upload-drop strong{font-size:15px;font-weight:500}.ab-upload-drop>span:not(.ab-upload-art){font-size:13px;color:var(--text-secondary)}.ab-upload-art{display:grid;place-items:center;width:68px;height:68px;background:var(--surface-container-lowest);border:1px solid var(--surface-container-high);border-radius:18px;margin-bottom:12px}
+.ab-upload .ab-upload-link{padding:0;border:0;background:transparent;color:var(--on-surface);text-decoration:underline;text-underline-offset:3px;font:inherit}.ab-upload-link:hover{opacity:.7}.ab-upload-link:disabled{opacity:.45;cursor:default}
+.ab-upload-folder{margin-top:24px;padding:18px 18px 14px;border:1px solid var(--surface-container-high);border-radius:12px}.ab-upload-folder-head{display:flex;align-items:flex-start;gap:12px}.ab-upload-folder-head>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ab-upload-folder-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500}.ab-upload-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:12px;line-height:18px;color:var(--text-secondary)}.ab-upload-status{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--text-secondary)}
+.ab-upload .ab-upload-details-link{flex-shrink:0;padding:0;border:0;background:transparent;color:var(--color-info);font-size:12px;line-height:20px}.ab-upload-details-link:hover{text-decoration:underline;text-underline-offset:3px}.ab-upload .ab-upload-retry{margin-left:4px}
+.ab-upload-folder-head>.pop-window__close{align-self:flex-start;flex-shrink:0;width:24px;height:24px;margin:0;border-radius:6px}.ab-upload-folder-head>.pop-window__close .icon-button__glyph{width:16px;height:16px}
+.ab-upload-icon-tile{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:8px;background:var(--surface-container-low)}.ab-upload-folder-head>.ab-upload-icon-tile{width:42px;height:42px;flex-basis:42px}.ab-upload-icon-tile img{display:block;width:24px;height:24px}
+.ab-upload-progress{display:flex;align-items:center;gap:12px;margin:10px 0 0}.ab-upload-progress progress{display:block;flex:1;min-width:0;width:auto;height:6px;margin:0;border:0;border-radius:10px;overflow:hidden;accent-color:var(--on-surface)}.ab-upload progress::-webkit-progress-bar{background:var(--surface-container-high)}.ab-upload progress::-webkit-progress-value{background:var(--on-surface);border-radius:10px;transition:width .18s linear}.ab-upload-progress>span{min-width:36px;text-align:right;color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums}
+.ab-upload-folder:has(.ab-upload-files-viewport){padding-bottom:0;overflow:hidden}
+.ab-upload-files-viewport{position:relative;margin:14px -18px 0;padding:4px 4px 4px 0;border-top:1px solid var(--surface-container-high)}.ab-upload-files{list-style:none;max-height:241.5px;height:auto;margin:0;padding:0 14px 0 18px;overflow-y:auto;overflow-x:hidden}.ab-upload-files li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:2px 12px;min-height:69px;padding:14px 0;border-bottom:1px solid var(--surface-container)}.ab-upload-files li:last-child{border-bottom:0}.ab-upload-files li>div{display:flex;min-width:0;flex-direction:column;gap:2px}.ab-upload-files strong{font-size:13px;font-weight:400;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ab-upload-files small{font-size:11px;line-height:18px;color:var(--text-secondary)}.ab-upload-files li>span:not(.ab-upload-icon-tile){display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-secondary);white-space:nowrap}.ab-upload-files::-webkit-scrollbar{width:6px}.ab-upload-files::-webkit-scrollbar-thumb{background:var(--container-20);border-radius:999px}.ab-upload-files::-webkit-scrollbar-track{background:transparent}
+.ab-upload-spinner{color:var(--color-success);animation:ab-upload-spin 1s linear infinite}.ab-upload-complete-icon circle{fill:var(--color-success);stroke:var(--color-success)}.ab-upload-complete-icon path{stroke:var(--surface-container-lowest)}.ab-upload-failed-icon circle{fill:var(--color-error);stroke:var(--color-error)}.ab-upload-failed-icon path{stroke:var(--surface-container-lowest)}.ab-upload-partial-icon circle{fill:var(--color-warning);stroke:var(--color-warning)}.ab-upload-partial-icon path,.ab-upload-partial-icon line{stroke:var(--surface-container-lowest)}.ab-upload [data-component="Icon"]{flex-shrink:0}.ab-upload-error{color:var(--color-error);font-size:13px}
+.ab-upload>footer{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:20px 28px;border-top:1px solid var(--surface-container-high);flex-shrink:0}.ab-upload footer>.btn{min-width:140px;flex:0 0 auto}
+@keyframes ab-upload-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ab-upload-spinner{animation:none}}@media(max-width:480px){.ab-upload>header{padding:20px}.ab-upload-body{padding:0 20px 20px}.ab-upload>footer{padding:16px 20px}.ab-upload-drop{padding:24px 10px}}
+
+/* Keep details aligned to the title; center the delete action in its card. */
+.ab-upload-folder-head > .ab-upload-details-link { height: 20px; display: inline-flex; align-items: center; }
+.ab-upload-folder-head > .ab-upload-remove { width: 32px; height: 32px; align-self: center; flex-shrink: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--color-error); --icon-color: var(--color-error); --icon-color-hover: var(--color-error); --icon-color-pressed: var(--color-error); --icon-bg: transparent; --icon-hover: var(--color-error-container); --icon-pressed: var(--color-error-container); }
+.ab-upload-folder-head > .ab-upload-remove .icon-button__glyph { width: 16px; height: 16px; background-color: currentColor; }
+.ab-upload-folder-head > .ab-upload-remove:hover { color: var(--color-error); background: transparent; }
+
+/* File rows use the task container for scrolling. */
+.ab-upload-files-viewport { padding: 0; }
+.ab-upload-files { padding: 0 18px; scrollbar-width: none; }
+.ab-upload-files::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.ab-upload-remove { position: relative; overflow: visible; }
+
+/* Tooltip may overflow the folder card, while file contents keep rounded clipping. */
+.ab-upload-folder:has(.ab-upload-files-viewport) { overflow: visible; }
+.ab-upload-files-viewport { overflow: hidden; border-radius: 0 0 11px 11px; }
+.ab-upload .ab-upload-folder-head > .ab-upload-details-link { color: var(--text-secondary); }
+.ab-upload .ab-upload-folder-head > .ab-upload-details-link:is(:hover, :focus-visible) { color: var(--text-primary); }
+
+.ab-upload > footer { border-top-color: transparent; }
+.ab-upload > footer.has-overflow { border-top-color: var(--surface-container-high); box-shadow: 0 -8px 12px -8px var(--surface-container-lowest); position: relative; z-index: 1; }
+
+.ab-upload-folder.is-settled { padding-bottom: 18px; }
+.ab-upload-folder.is-settled:has(.ab-upload-files-viewport) { padding-bottom: 0; }
+.ab-upload-folder.is-settled .ab-upload-files-viewport { margin-top: 18px; }
+
+.ab-upload .ab-upload-folder-head > .ab-upload-details-link { text-decoration: underline; text-underline-offset: 3px; }
+.ab-upload > header { padding-bottom: 12px; }
+.ab-upload-folder { margin-top: 12px; }
+.ab-upload-body { padding-bottom: 12px; }
+.ab-upload > footer.pop-window__footer { height: 60px; min-height: 60px; align-items: flex-end; gap: 10px; padding-top: 0; padding-bottom: 4px; margin-bottom: 20px; }
+
+
+/* Background uploads remain available while navigating the workspace. */
+.ab-upload-tasks{position:absolute;right:0;bottom:0;z-index:1000;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;width:588px;max-width:100%;max-height:100%;padding:24px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;pointer-events:none}
+.ab-upload-tasks::-webkit-scrollbar{display:none}
+.ab-upload-task{position:relative;box-sizing:border-box;width:100%;min-width:0;max-width:100%;max-height:none;flex-shrink:0;overflow:hidden;pointer-events:auto;box-shadow:0 6px 18px #0002;border-radius:16px}
+.ab-upload-task>header{padding:20px 20px 4px;gap:12px;align-items:flex-start}.ab-upload-task>header>div{flex:1}.ab-upload-task h2{font-size:16px;line-height:24px}.ab-upload-task header p{font-size:12px;margin-top:4px}.ab-upload-task .ab-upload-body{padding:0 20px 20px}.ab-upload-task .ab-upload-body[hidden]{display:none}.ab-upload-task:has(.ab-upload-body[hidden])>header{padding-bottom:20px}.ab-upload-task .ab-upload-folder{padding:16px 14px;border-radius:10px}.ab-upload-task .ab-upload-files-viewport{margin-left:-14px;margin-right:-14px}.ab-upload-task .ab-upload-files{display:flex;flex-direction:column;gap:16px;max-height:none;height:auto;padding:16px 14px;overflow:visible}
+
+.ab-upload-folder-head > .ab-upload-task-dismiss{width:20px;height:20px;padding:2px;align-self:flex-start;flex-shrink:0;border-radius:4px;color:var(--text-secondary)}
+
+.ab-upload-task .ab-upload-folder:has(.ab-upload-files-viewport){padding-bottom:0}
+.ab-upload-task .ab-upload-folder .ab-upload-files-viewport{margin-top:16px}
+
+/* Progress uses a tighter bottom gap; child files have no row dividers. */
+.ab-upload-task .ab-upload-folder:has(.ab-upload-progress){padding-bottom:12px}
+.ab-upload-task .ab-upload-folder:has(.ab-upload-progress):has(.ab-upload-files-viewport){padding-bottom:0}
+.ab-upload-task .ab-upload-folder:has(.ab-upload-progress) .ab-upload-files-viewport{margin-top:12px}
+.ab-upload-task .ab-upload-files li{min-height:40px;padding:0;border-bottom:0}
+
+.ab-upload-task .ab-upload-collapse{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;margin-top:-4px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-secondary)}
+.ab-upload-task .ab-upload-collapse:hover{background:var(--color-interactive-hover);color:var(--text-primary)}
+
+/* Child files use outlined icons on the shared tile background. */
+.ab-upload-task .ab-upload-files .ab-upload-icon-tile{background:var(--surface-container-low);border-radius:8px}
+
+.ab-upload-task .ab-upload-files .ab-upload-icon-tile img{width:24px;height:24px}
+
+/* Reserve space for the upload-only cancel icon beside details. */
+.ab-upload-task .ab-upload-folder-head{position:relative}
+.ab-upload-task .ab-upload-folder-head>.ab-upload-details-link{position:absolute;right:0;top:0}
+.ab-upload-task .ab-upload-folder-head:has(.ab-upload-task-dismiss)>.ab-upload-details-link{right:32px}
+.ab-upload-task .ab-upload-task-dismiss{position:absolute;right:0;top:0}
+.ab-upload-task .ab-upload-folder-head strong{padding-right:88px}
+.ab-upload-task .ab-upload-folder-head:has(.ab-upload-task-dismiss) strong{padding-right:120px}
+.ab-upload-task .ab-upload-meta{width:100%}
+
+.ab-upload-task>header>.ab-upload-list-close{width:32px;height:32px;margin-top:-4px;border-radius:8px;color:var(--text-secondary)}
+
+.ab-upload-conflict-options{display:flex;flex-direction:column;gap:16px;padding:8px 0}
+.ab-upload-conflict .ab-upload-apply-all{display:flex;align-items:center;height:40px;margin-right:auto;min-width:0}
+.ab-upload-conflict .ab-upload-apply-all .cbx-label{white-space:nowrap}
+
+.ab-upload-conflict .ab-radio-description{font-size:14px;line-height:20px}
+
+/* Keep a 1px stroke at the displayed size without duplicating SVG assets. */
+.ab-upload-file-icon,.ab-upload-file-icon svg{display:block;width:24px;height:24px}
+.ab-upload-file-icon svg [stroke]{stroke-width:1px;vector-effect:non-scaling-stroke}

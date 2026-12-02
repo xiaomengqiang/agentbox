@@ -1,0 +1,13 @@
+{
+  "id": "plugins",
+  "title": "扩展",
+  "scaffold": "business",
+  "page": "extensions/index.jsx",
+  "query": {
+    "page": "plugin"
+  },
+  "icon_namespace": "plugins",
+  "production_page_target": null,
+  "notes": "包含企业资源、外部市场、我的扩展，以及卡片/列表、筛选排序分页、资源详情和文件目录全部展开/收起。保留当前源码的组件和主题依赖。catalog.js 为演示数据，安装及启用状态为本地演示；真实市场、鉴权、安装下载、创建编辑和后端接口需开发接入。未验证生产接口和全部交互。交付构建使用 finalize_preview.cjs。",
+  "expected_text": "企业资源"
+}

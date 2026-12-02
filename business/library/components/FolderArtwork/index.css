@@ -1,0 +1,28 @@
+/* Separate back, paper and frosted front planes; the front hinges at its bottom edge. */
+.ab-folder-artwork { position:relative; display:inline-block; flex:none; perspective:360px; perspective-origin:50% 50%; isolation:isolate; }
+.ab-folder-shadow { position:absolute; left:9%; right:7%; bottom:7%; height:10%; background:#29223455; filter:blur(6px); border-radius:50%; transition:transform .5s,opacity .5s; }
+.ab-folder-back { position:absolute; inset:18% 8% 12%; border-radius:9%; background:linear-gradient(155deg,#56515d 0%,#302c35 45%,#1e1b22 100%); box-shadow:inset 0 1px 1px #ffffff40,0 5px 10px #21182724; }
+.ab-folder-paper { position:absolute; left:22%; top:22%; width:55%; height:64%; border:1px solid #ffffffb3; border-radius:8%; background:linear-gradient(135deg,#fcfcff,#e9e8f1); padding:7% 5%; box-shadow:0 1px 3px #1d172c15; transform-origin:50% 92%; transition:transform .55s cubic-bezier(.2,.75,.2,1); }
+.ab-folder-paper i { display:block; height:3%; min-height:1px; margin-bottom:12%; border-radius:2px; background:#c8c5d9; }
+.ab-folder-paper i:first-child { height:6%; margin-bottom:17%; background:#b5b0ca; }
+.ab-folder-paper i:nth-child(3) { width:76%; }
+.ab-folder-paper i:last-child { width:62%; }
+.ab-folder-paper--back { transform:translate(3%,2%) rotate(1deg); }
+.ab-folder-paper--middle { transform:translate(0,1%) rotate(-1deg); }
+.ab-folder-paper--front { transform:translate(-2%,0); }
+.ab-folder-front { position:absolute; inset:27% 8% 12%; transform-origin:50% 100%; transform:rotateX(0deg); border-radius:9%; backdrop-filter:blur(7.5px) saturate(.45); -webkit-backdrop-filter:blur(7.5px) saturate(.45); clip-path:polygon(0 8%,1% 4%,4% 1%,8% 0,44% 0,48% 1%,51% 4%,60% 18%,64% 21%,93% 21%,97% 23%,100% 28%,100% 92%,98% 97%,94% 100%,7% 100%,3% 98%,0 93%); box-shadow:inset 0 1px 1px #ffffff55,inset 1px 0 2px #eee8ff40,inset -1px -1px 2px #2d253d50; transition:transform .55s cubic-bezier(.2,.75,.2,1); }
+.ab-folder-front::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(100deg,#eee5ff22,transparent 20%,transparent 78%,#e8e1f51a 92%,transparent); pointer-events:none; }
+/* Negative X rotation projects the top edge outward; the bottom hinge stays fixed. */
+.ab-library-item:is(:hover,:focus-visible) .ab-folder-front { transform:rotateX(-28deg); }
+.ab-library-item:is(:hover,:focus-visible) .ab-folder-paper--back { transform:translate(14%,-8%) rotate(13deg); }
+.ab-library-item:is(:hover,:focus-visible) .ab-folder-paper--middle { transform:translate(3%,-15%) rotate(-3deg); }
+.ab-library-item:is(:hover,:focus-visible) .ab-folder-paper--front { transform:translate(-12%,-20%) rotate(-16deg); }
+.ab-library-item:is(:hover,:focus-visible) .ab-folder-shadow { transform:translateY(8%) scaleX(1.06); opacity:.85; }
+.ab-library-item:hover .ab-library-file-icon:has(.ab-folder-artwork) { transform:none; }
+@media(prefers-reduced-motion:reduce) { .ab-folder-artwork *, .ab-folder-artwork *::after { transition:none; } }
+
+/* Tint stays inside the cover; backdrop blur must live on the clipping element itself so it samples the papers outside it. */
+.ab-folder-front-glass { position:absolute; inset:0; background:linear-gradient(105deg,#aaa2bd99 0%,#8a819a85 15%,#6a607970 52%,#8e849d85 88%,#77708099 100%); }
+
+/* Mask backdrop output too, keeping the exposed upper-right papers sharp. */
+.ab-folder-front { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M8%200H44C48%200%2050%202%2053%206L60%2017C62%2020%2064%2021%2068%2021H92Q100%2021%20100%2030V91Q100%20100%2091%20100H9Q0%20100%200%2091V9Q0%200%208%200Z%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M8%200H44C48%200%2050%202%2053%206L60%2017C62%2020%2064%2021%2068%2021H92Q100%2021%20100%2030V91Q100%20100%2091%20100H9Q0%20100%200%2091V9Q0%200%208%200Z%22%2F%3E%3C%2Fsvg%3E"); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }

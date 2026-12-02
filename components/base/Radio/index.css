@@ -1,0 +1,10 @@
+.ab-radio{display:flex;align-items:flex-start;gap:12px;cursor:pointer;color:var(--text-primary);font-size:16px;line-height:24px}
+.ab-radio-control{position:relative;display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
+.ab-radio-control input{position:absolute;inset:0;width:24px;height:24px;margin:0;opacity:0;cursor:inherit}
+.ab-radio-ring{box-sizing:border-box;display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--text-placeholder);border-radius:50%;pointer-events:none}
+.ab-radio-control input:checked+.ab-radio-ring{border-color:var(--brand)}
+.ab-radio-control input:checked+.ab-radio-ring::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.ab-radio-control input:focus-visible+.ab-radio-ring{outline:2px solid var(--brand);outline-offset:3px}
+.ab-radio-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ab-radio-label{font-weight:500}.ab-radio-description{font-weight:400;color:var(--text-secondary)}
+.ab-radio.is-disabled{opacity:.4;cursor:not-allowed}

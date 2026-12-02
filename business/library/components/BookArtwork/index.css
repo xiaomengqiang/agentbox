@@ -1,0 +1,5 @@
+/* Geometry is projected from one clock in BookArtwork; no independent CSS
+   timelines, opacity swaps, resizing covers, or disappearing page groups. */
+.ab-book-artwork { position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.ab-book-artwork svg { display:block; overflow:visible; }
+.ab-library-item:hover .ab-library-file-icon:has(.ab-book-artwork) { transform:none; }

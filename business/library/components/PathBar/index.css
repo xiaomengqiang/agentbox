@@ -1,0 +1,19 @@
+.ab-library-pathbar { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: 60px; min-height: 60px; flex: 0 0 60px; padding: 0 24px; border-bottom: 1px solid var(--surface-container-high); background: var(--surface-container-lowest); color: var(--on-surface); font: var(--font-body-md); }
+.ab-library-pathbar nav { min-width: 0; overflow-x: auto; }
+.ab-library-pathbar ol { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+.ab-library-pathbar li { display: flex; align-items: center; gap: 8px; }
+.ab-library-pathbar li + li { margin-left: 8px; }
+.ab-library-pathbar a { color: var(--text-secondary); text-decoration: none; }
+.ab-library-pathbar a:hover { color: var(--on-surface); text-decoration: underline; }
+.ab-library-pathbar a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ab-library-pathbar [aria-current] { font-weight: var(--font-weight-medium); }
+.ab-library-pathbar-separator { color: var(--text-placeholder); }
+.ab-library-pathbar-actions { display: flex; flex: none; align-items: center; }
+
+.ab-library-pathbar-location { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.ab-library-pathbar-history { display: flex; align-items: center; gap: 4px; flex: none; }
+.ab-library-pathbar-history button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-action); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.ab-library-pathbar-history button:hover:not(:disabled) { background: var(--color-interactive-hover); color: var(--on-surface); }
+.ab-library-pathbar-history button:active:not(:disabled) { background: var(--surface-container-high); }
+.ab-library-pathbar-history button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ab-library-pathbar-history button:disabled { opacity: .3; cursor: default; }

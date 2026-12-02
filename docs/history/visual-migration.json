@@ -1,0 +1,33 @@
+{
+  "replacements": {
+    "avatar-research.svg": "蜂群-专家头像/avatar-research.svg",
+    "avatar-design.svg": "蜂群-专家头像/avatar-design.svg",
+    "avatar-test.svg": "蜂群-专家头像/avatar-test.svg",
+    "avatar-director.svg": "蜂群-专家头像/avatar-director.svg",
+    "avatar-develop.svg": "蜂群-专家头像/avatar-develop.svg",
+    "workbench-avatar.png": "workbench-avatar.png",
+    "workbench-logo.png": "client-logo.png",
+    "progress-bird.webp": "蜂群进度条/progress-bird-fly-v2.webp",
+    "progress-bird-complete.svg": "蜂群进度条/complete.png"
+  },
+  "homepage": "mascot-bird.svg -> 首页小鸟 office/code videos and posters",
+  "new_states": [
+    "paused -> stop.png",
+    "rejected -> cancel.png"
+  ],
+  "retained_unmapped": [
+    "bird.webp",
+    "think.webp",
+    "logo.svg",
+    "chat-preview-mascots.svg"
+  ],
+  "scope": "Only assets/images counterparts removed; historical deliveries unchanged",
+  "validation": {
+    "build": "passed",
+    "jsx_compile": "passed",
+    "missing_resource_paths": 0,
+    "browser_errors": [],
+    "video_modes": "office and code loaded successfully",
+    "scope": "Initial page renders and component navigation; not exhaustive business state testing"
+  }
+}

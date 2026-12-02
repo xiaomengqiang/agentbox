@@ -1,0 +1,36 @@
+.pop-window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 480px;
+  padding: 16px 24px 20px;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-card);
+}
+.pop-window__header { display: flex; align-items: center; gap: 12px; height: 40px; flex-shrink: 0; }
+.pop-window__icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; }
+.pop-window__title {
+  flex: 1; min-width: 0; margin: 0;
+  font: var(--font-title-sm); font-weight: var(--font-weight-bold);
+  height: 40px; line-height: 40px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.pop-window__close { --icon-bg: transparent; --icon-hover: var(--color-comp-background-gray); width: 40px; height: 40px; align-self: center; padding: 0; border-radius: var(--radius-lg); }
+.pop-window__close .icon-button__glyph { width: 24px; height: 24px; }
+.pop-window__description {
+  color: var(--text-secondary); font: var(--font-body-lg);
+  font-weight: var(--font-weight-regular);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.pop-window__body { min-width: 0; overflow-wrap: anywhere; }
+.pop-window__footer {
+  box-sizing: border-box; display: flex; justify-content: flex-end; align-items: flex-end;
+  height: 60px; flex-shrink: 0; padding-bottom: 4px; gap: 10px;
+}
+.pop-window__footer > * { flex-shrink: 0; }
+
+/* Shared minimum for dialog actions; close icon buttons retain their own size. */
+.pop-window__footer .btn { min-width: 140px; }

@@ -1,0 +1,8 @@
+.ab-library-sort { position: relative; flex: none; }
+.ab-library-sort-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 100; width: 160px; padding: 4px; border-radius: var(--radius-overlay); background: var(--surface-container-lowest); box-shadow: var(--shadow-dropdown); }
+
+.ab-library-sort > .dropdown-btn { --btn-height: 40px; --btn-font: 14px/20px var(--font-family); --btn-font-weight: var(--font-weight-regular); }
+
+.ab-library-sort-menu .mi-row-selected::before { background: transparent; }
+.ab-library-sort-menu .mi-row-selected:hover::before { background: var(--color-interactive-hover); }
+.ab-library-sort-menu .mi-row-selected { font-weight: var(--font-weight-regular); }

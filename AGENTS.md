@@ -1,16 +1,15 @@
-# Component workflow
+# 项目交付
 
-- This repository has two symmetric libraries: `atom-components/` and `large-components/`.
-- Component implementation and README live in `<library>/components/<Name>/`; preview.jsx, preview.css and generated preview.html live separately in `<library>/previews/<Name>/`. Start with only those five source files for the target.
-- Do not read generated `preview.html` / `index.html`, unrelated components, or `.history/` by default. HTML is disposable output, never a source template.
-- For focused edits run `node scripts/build.mjs atom <Name>` and `node scripts/verify.mjs atom <Name>` (use `large` for composed components). Do not refresh galleries unless asked to aggregate or rebuild all.
-- When asked to aggregate run `node scripts/build.mjs <atom|large> --gallery`, then the same target with `scripts/verify.mjs`.
-- New components require an entry in the library's `registry.json`. Both independent pages and galleries import the same standard-ES-module `preview.jsx`, which imports the real component.
-- Large components import atomic source directly from `../../../atom-components/components/<Name>/index.jsx`; do not copy atoms.
-- Use existing `assets/` and `tooling/preview/`. Do not initialize another preview scaffold, copy runtime assets, or restore old HTML-patching scripts. These project-specific paths supersede generic scaffold paths in skills.
-- Shared preview styles are not component styles. Keep implementation CSS in index.css and documentation/forced-state styles in preview.css.
-- See README.md for command options. Verification is a runtime smoke check, not browser visual validation.
+当用户要求将资料库或本项目其他页面打包交付开发、更新交付 ZIP、生成 GitCode 路径映射时，读取并使用 `.agents/skills/design-handoff/SKILL.md`。从当前源码重新打包，页面配置位于 `handoff/`，输出位于工作区 `../deliveries/`。
 
-- Preview modules import the real implementation from `../../components/<Name>/index.jsx`. Never put preview files back into component delivery directories.
-- Component README sections are Overview, Props and Usage. Keep Color Spec in interactive previews, not README.
-- Frontend delivery includes component source and required shared assets/atomic dependencies; previews and preview tooling are for internal checks.
+# 单 Agent flow 预览同步
+
+用户固定通过 `../deliveries/single-agent-completed.html?v=type-scale` 查看单 Agent 说话 flow。此文件是引用 `dist/business.html?frame=single-completed` 的轻量入口，不再保存组件快照。保留该固定入口及单 Agent 完成态参数，不要用独立快照覆盖它。
+
+修改该 flow、侧栏或其依赖的组件/样式后，执行 `node scripts/build.mjs`。用户刷新固定入口即可读取工作区最新构建，无需再次导出。源码修改仍需构建；当前不提供保存源码后自动热更新。
+
+需要重建入口时执行 `python3 scripts/export-single-agent.py`。仅在用户要求可脱离工作区的单文件时使用 `--standalone`，输出独立的 `../deliveries/single-agent-completed-standalone.html`，不覆盖日常预览入口。
+
+# 源码分层
+
+通用组件在 `components/`，业务在 `business/`，两者各有自己的 preview 子目录。运行资源只有 `assets/` 一份，禁止再复制 assets 或组件。构建产物在 `dist/`。不再设置顶层 `preview/` 或旧地址转接层；固定入口直接引用 dist，禁止重新添加重复 HTML 快捷入口。根目录只保留 `index.html` 总导航。
